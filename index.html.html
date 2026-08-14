@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07030f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>나 혼자만 레벨업 | 현장 안전수칙 — 사나이픽처스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap" />
+  <style>
+    :root {
+      --bg: #07030f;
+      --void: #0b0614;
+      --card: rgba(16, 10, 28, .82);
+      --line: rgba(168, 85, 247, .28);
+      --line-2: rgba(103, 232, 249, .22);
+      --text: #f4f0ff;
+      --muted: #b7a8d4;
+      --dim: #7d7196;
+      --violet: #a855f7;
+      --violet-2: #c084fc;
+      --glow: #7c3aed;
+      --cyan: #67e8f9;
+      --gold: #e8c36a;
+      --danger: #ff4d6d;
+      --ok: #5eead4;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    .hud { font-family: "Share Tech Mono", "Orbitron", monospace; letter-spacing: .08em; }
+
+    .fx {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(124, 58, 237, .38), transparent 55%),
+        radial-gradient(640px 380px at 8% 12%, rgba(14, 165, 233, .12), transparent 50%),
+        radial-gradient(500px 300px at 50% 100%, rgba(88, 28, 135, .2), transparent 55%);
+    }
+    .fx::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(168,85,247,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+    }
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: .08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .wrap { position: relative; z-index: 1; }
+
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 3, 15, .78);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .gate {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(168,85,247,.7));
+    }
+    .logo-text { display: flex; flex-direction: column; min-width: 0; }
+    .logo-text strong {
+      font-size: 15px;
+      letter-spacing: -.02em;
+    }
+    .logo-text span {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: .16em;
+    }
+    .nav-desktop { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-desktop a {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 9px;
+      border-radius: 4px;
+    }
+    .nav-desktop a:hover { color: var(--cyan); background: rgba(103,232,249,.06); }
+    .menu-btn {
+      margin-left: auto;
+      display: none;
+      width: 40px; height: 40px;
+      border: 1px solid var(--line);
+      color: var(--violet-2);
+    }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 36px 18px 18px;
+      position: relative;
+    }
+    .hero-gate {
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 340px;
+      height: 340px;
+      opacity: .55;
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Share Tech Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .18em;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .kicker i {
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(103,232,249,.18), 0 0 16px var(--cyan);
+    }
+    .prod {
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      letter-spacing: .22em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(34px, 7vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 0 40px rgba(168,85,247,.35);
+    }
+    .eng {
+      font-family: "Orbitron", sans-serif;
+      font-size: 13px;
+      letter-spacing: .28em;
+      color: var(--violet-2);
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 16px;
+      color: #ddd3f0;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      background: rgba(124,58,237,.12);
+      color: var(--violet-2);
+    }
+    .chip .rank {
+      font-family: "Orbitron", sans-serif;
+      color: var(--gold);
+      margin-right: 6px;
+    }
+
+    .class-select {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20,12,36,.92), rgba(10,6,18,.92));
+      border: 1px solid var(--line);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .class-select .sub-label {
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .class-select h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .class-select > p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .identity-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .identity-row .field {
+      background: rgba(8,6,16,.85);
+      border-color: rgba(103,232,249,.35);
+    }
+    .identity-row input { font-size: 16px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .team-btn {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: rgba(8,6,16,.75);
+      padding: 10px 12px;
+      color: var(--text);
+    }
+    .team-btn small {
+      display: block;
+      font-family: "Share Tech Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .team-btn b { font-size: 14px; display: block; }
+    .team-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .team-btn.on {
+      border-color: var(--cyan);
+      background: rgba(103,232,249,.1);
+      box-shadow: 0 0 18px rgba(103,232,249,.12);
+    }
+    .team-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+    .team-status a { text-decoration: underline; color: var(--gold); }
+
+    .notice {
+      position: relative;
+      background: linear-gradient(180deg, rgba(14, 28, 48, .85), rgba(10, 8, 22, .9));
+      border: 1px solid rgba(103,232,249,.4);
+      box-shadow: 0 0 0 1px rgba(103,232,249,.08), 0 0 40px rgba(103,232,249,.08);
+      padding: 16px 18px 16px 18px;
+      margin-bottom: 8px;
+    }
+    .notice::before, .notice::after,
+    .sys::before, .sys::after {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      border: 2px solid var(--cyan);
+    }
+    .notice::before, .sys::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .notice::after, .sys::after { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+    .corners { position: relative; }
+    .corners::before, .corners::after {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      border: 2px solid var(--cyan);
+    }
+    .corners::before { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+    .corners::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+    .notice small, .sys-bar .tag {
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--cyan);
+    }
+    .notice p { font-size: 18px; font-weight: 800; margin-top: 6px; }
+
+    .site-fields {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 6px;
+    }
+    .field {
+      background: rgba(16,10,28,.8);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+    }
+    .field label {
+      display: block;
+      font-family: "Share Tech Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .hint { font-size: 12px; color: var(--dim); margin-bottom: 8px; }
+
+    section, .sys { scroll-margin-top: 76px; }
+    section { max-width: var(--max); margin: 0 auto; padding: 16px 18px 6px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 16px 0 12px;
+    }
+    .sec-head h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      letter-spacing: -.02em;
+    }
+    .sec-no {
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: var(--gold);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card, .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+    .card h3, .item h4 { font-size: 16px; margin-bottom: 8px; color: #efe7ff; }
+    .card p, .card li, .item p, .item li { font-size: 14px; color: #d5c8ea; }
+    .card ul, .item ul { padding-left: 18px; display: grid; gap: 6px; }
+    .card.gold { border-color: rgba(232,195,106,.35); }
+
+    .sys {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20,12,36,.92), rgba(10,6,18,.92));
+      border: 1px solid var(--line);
+      box-shadow: 0 0 50px rgba(124,58,237,.08);
+      margin-bottom: 14px;
+    }
+    .sys-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(124,58,237,.1);
+    }
+    .sys-bar .tag.quest { color: var(--cyan); }
+    .sys-bar .tag.warn { color: var(--danger); }
+    .sys-bar b { flex: 1; font-size: 15px; }
+    .rank-badge {
+      font-family: "Orbitron", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1a1204;
+      background: linear-gradient(180deg, #f3d789, #c9a24a);
+      padding: 3px 8px;
+      min-width: 28px;
+      text-align: center;
+    }
+    .sys-body { padding: 16px; }
+    .sys-body .sub {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .item.wide { grid-column: 1 / -1; }
+    .item { background: rgba(8,6,16,.7); }
+
+    .count {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .count span {
+      display: block;
+      text-align: center;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      padding: 12px 8px;
+      border: 1px solid var(--line);
+      background: rgba(124,58,237,.1);
+    }
+    .count span:last-child {
+      color: var(--danger);
+      border-color: rgba(255,77,109,.45);
+      box-shadow: 0 0 18px rgba(255,77,109,.15);
+    }
+
+    .emerg {
+      position: relative;
+      background:
+        radial-gradient(700px 220px at 10% 0%, rgba(255,77,109,.16), transparent 50%),
+        rgba(28, 8, 16, .9);
+      border: 1px solid rgba(255,77,109,.4);
+      padding: 18px;
+    }
+    .emerg h2 { color: #ffd0d8; }
+    .emerg-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .shout {
+      display: grid;
+      place-items: center;
+      margin: 8px 0 14px;
+    }
+    .shout strong {
+      font-size: clamp(32px, 7vw, 48px);
+      letter-spacing: .12em;
+      padding: 14px 28px;
+      border: 1px solid rgba(255,77,109,.5);
+      background: rgba(255,77,109,.12);
+      color: #ffd0d8;
+      text-shadow: 0 0 24px rgba(255,77,109,.45);
+    }
+
+    .pocket {
+      background: linear-gradient(180deg, #1a1328, #120c1c);
+      border: 1px solid var(--gold);
+      color: #f7efd6;
+      padding: 22px;
+    }
+    .pocket h2 { color: var(--gold); }
+    .pocket p { color: #d8cba0; font-size: 14px; }
+    .pocket-card {
+      margin-top: 14px;
+      background: #0c0814;
+      border: 1px dashed rgba(232,195,106,.5);
+      padding: 16px;
+    }
+    .pocket-card h3 {
+      font-family: "Orbitron", sans-serif;
+      font-size: 16px;
+      letter-spacing: .12em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .pocket-card ul { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #efe6c8; }
+    .pocket-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #d8cba0;
+    }
+    .pocket-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .pocket-cols h4 {
+      font-size: 13px;
+      letter-spacing: .08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .pocket-cols .evac h4 { color: #ff8fa0; }
+    .contacts { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(232,195,106,.25); }
+    .print-btn {
+      margin-top: 12px;
+      background: var(--gold);
+      color: #1a1204;
+      padding: 10px 16px;
+      font-weight: 800;
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 18px 110px;
+      color: var(--dim);
+      font-size: 12px;
+    }
+    footer strong { color: var(--gold); display: block; margin-bottom: 6px; letter-spacing: .14em; font-family: "Orbitron", sans-serif; font-size: 11px; }
+
+    .dock {
+      position: fixed;
+      left: 12px; right: 12px; bottom: 12px;
+      z-index: 50;
+      display: none;
+      background: rgba(10,6,18,.92);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      padding: 8px;
+      justify-content: space-between;
+    }
+    .dock a {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 2px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-desktop { display: none; }
+      .menu-btn { display: grid; place-items: center; }
+      .grid-3, .item-grid, .emerg-grid, .site-fields, .count, .team-grid, .pocket-cols, .identity-row { grid-template-columns: 1fr 1fr; }
+      .hero-gate { width: 220px; height: 220px; right: -20px; opacity: .35; }
+      .dock { display: flex; }
+      footer { padding-bottom: 120px; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .item-grid, .emerg-grid, .site-fields, .count, .team-grid, .pocket-cols, .identity-row { grid-template-columns: 1fr; }
+      .hero { padding-top: 22px; }
+    }
+
+    @media print {
+      .fx, .grain, header.top, .dock, .menu-btn, .print-btn, .hint, .hero-gate { display: none !important; }
+      body * { visibility: hidden; }
+      .pocket, .pocket * { visibility: visible; }
+      .pocket {
+        position: absolute;
+        left: 0; top: 0;
+        width: 100%;
+        background: #fff;
+        color: #111;
+        border-color: #111;
+      }
+      .pocket h2, .pocket-card h3, .pocket-cols h4 { color: #111; }
+      .pocket p, .pocket-card ul, .pocket-meta { color: #222; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx"></div>
+  <div class="grain"></div>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <svg class="gate" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#67e8f9"/>
+                <stop offset="1" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="none" stroke="url(#g)" stroke-width="2.2"/>
+            <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" fill="none" stroke="#c084fc" stroke-width="1.4"/>
+            <circle cx="32" cy="32" r="4" fill="#67e8f9"/>
+          </svg>
+          <div class="logo-text">
+            <strong>나 혼자만 레벨업</strong>
+            <span>SANAI PICTURES</span>
+          </div>
+        </div>
+        <nav class="nav-desktop">
+          <a href="#overview">개요</a>
+          <a href="#basics">공통 수칙</a>
+          <a href="#crane">크레인·고소</a>
+          <a href="#pyro">화약·SFX</a>
+          <a href="#wire">와이어</a>
+          <a href="#emergency">비상 대응</a>
+          <a href="#card">소지 카드</a>
+        </nav>
+        <button class="menu-btn" id="menuBtn" aria-label="메뉴">☰</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <svg class="hero-gate" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#67e8f9" stop-opacity=".35"/>
+            <stop offset=".45" stop-color="#7c3aed" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#07030f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="url(#pg)"/>
+        <circle cx="200" cy="200" r="118" fill="none" stroke="rgba(168,85,247,.45)" stroke-width="2"/>
+        <circle cx="200" cy="200" r="88" fill="none" stroke="rgba(103,232,249,.35)" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="58" fill="none" stroke="rgba(232,195,106,.25)" stroke-width="1"/>
+      </svg>
+      <div class="kicker"><i></i> SYSTEM · SAFETY QUEST</div>
+      <p class="prod">PRODUCED BY SANAI PICTURES</p>
+      <h1>나 혼자만 레벨업</h1>
+      <p class="eng">SOLO LEVELING · SET SAFETY</p>
+      <p class="lead">고소 장비, 특수효과, 와이어 액션 등 고위험 요소가 포함된 촬영 현장에서 안전사고를 예방하고, 비상 대응 체계를 숙지하기 위한 전 스태프 교육·전파 자료입니다.</p>
+      <div class="chips">
+        <span class="chip"><span class="rank">E</span>① 사전 준비 · 공통</span>
+        <span class="chip"><span class="rank">A</span>② 이동식 크레인 · 고소</span>
+        <span class="chip"><span class="rank">S</span>③ 화약 · 특수효과</span>
+        <span class="chip"><span class="rank">S</span>④ 와이어 액션</span>
+      </div>
+      <div class="class-select corners" id="class">
+        <div class="sub-label">PLAYER IDENTITY · 본인 정보</div>
+        <h2>이름과 소속 팀을 기입하세요</h2>
+        <p>본인 이름과 팀을 선택하면 마지막 개인 소지 카드에 수칙과 비상대피 요령이 생성됩니다. 이 기기에 저장됩니다.</p>
+        <div class="identity-row">
+          <div class="field">
+            <label>본인 이름</label>
+            <input id="f-name" placeholder="성명을 입력하세요" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label>파트 · 직책 (선택)</label>
+            <input id="f-role" placeholder="예: 1st AC, 조명 막내" />
+          </div>
+        </div>
+        <div class="sub-label">PLAYER CLASS · 소속 팀 선택</div>
+        <div class="team-grid" id="teamGrid"></div>
+        <p class="team-status" id="teamStatus">이름과 팀을 입력하면 하단 소지 카드가 활성화됩니다.</p>
+      </div>
+      <div class="notice corners">
+        <small>NOTICE · STOP WORK AUTHORITY</small>
+        <p>모든 스태프는 위험 작업을 중지할 수 있는 권한을 가집니다.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="sec-head">
+        <h2>1. 교육 개요 및 목적</h2>
+        <span class="sec-no">QUEST 01</span>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>목적</h3>
+          <p>고소 장비, 특수효과, 와이어 액션 등 고위험 요소가 포함된 SF 영화 촬영 현장에서의 안전사고 예방 및 비상 대응 체계 숙지</p>
+        </article>
+        <article class="card">
+          <h3>대상</h3>
+          <p>연출부, 촬영부, 조명부, 특수효과(SFX) 팀, 스턴트 팀, 미술/소품 팀 등 전 스태프</p>
+        </article>
+        <article class="card gold">
+          <h3>기본 원칙</h3>
+          <p>모든 스태프는 위험 작업을 중지할 수 있는 권한(Stop Work Authority)을 가집니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="basics">
+      <div class="sec-head">
+        <h2>2. 세부 안전수칙</h2>
+        <span class="sec-no">QUEST 02</span>
+      </div>
+
+      <article class="sys corners">
+        <div class="sys-bar">
+          <span class="tag quest hud">QUEST</span>
+          <b>① 사전 준비 및 공통 수칙</b>
+          <span class="rank-badge">E</span>
+        </div>
+        <div class="sys-body">
+          <p class="sub">SAFETY BASICS — 촬영 전 전원 숙지</p>
+          <div class="item-grid">
+            <div class="item">
+              <h4>T는 안전부터 (Toolbox Meeting)</h4>
+              <p>촬영 시작 전, 당일 진행할 고위험 씬(와이어, 화약, 크레인 등)에 대해 전 스태프 대상 TBM을 필수 실시합니다.</p>
+            </div>
+            <div class="item">
+              <h4>개인 보호구(PPE) 철저 착용</h4>
+              <p>안전모, 안전화, 보안경, 고소 작업 시 안전벨트(하네스) 등 파트별 필수 보호구 착용을 확인합니다.</p>
+            </div>
+            <div class="item">
+              <h4>현장 동선 및 통제선 준수</h4>
+              <p>특수효과 및 와이어 구동 반경 내 비인가 인원 진입을 전면 금지합니다. 레드존을 설정하고 지킵니다.</p>
+            </div>
+            <div class="item">
+              <h4>컨디션 점검</h4>
+              <p>피로도가 높거나 집중력이 저하된 스태프는 사전에 팀장에게 보고하고 휴식 조치를 받습니다.</p>
+            </div>
+            <div class="item">
+              <h4>폭염 3대 수칙 — 물 · 그늘 · 휴식</h4>
+              <ul>
+                <li>시원한 물을 규칙적으로 마신다. 갈증이 난 뒤에 마시는 것은 늦다</li>
+                <li>그늘막·쿨링존·에어컨 차량을 확보하고, 대기 인원은 직사광선 아래에 두지 않는다</li>
+                <li>폭염특보(주의보·경보) 시 휴식 주기를 늘린다. 가장 더운 시간대 옥외 고위험 작업은 조정한다</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h4>온열질환 대응 (열탈진·열사병)</h4>
+              <ul>
+                <li>어지럼, 두통, 메스꺼움, 심한 갈증, 근육 경련, 의식이 흐려지면 즉시 작업을 멈추고 메딕·팀장에게 알린다</li>
+                <li>환자를 그늘로 옮기고 옷을 느슨히 하며 수분 보충을 돕는다. 의식이 없으면 억지로 물을 먹이지 말고 119를 부른다</li>
+                <li>난연복·하니스·두꺼운 의상 착용 시 체온이 더 빨리 오른다. 테이크 사이 냉각과 해제를 허용한다</li>
+                <li>폭염으로 집중력이 떨어지면 크레인·화약·와이어 작업을 강행하지 않는다</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys corners" id="crane">
+        <div class="sys-bar">
+          <span class="tag quest hud">QUEST</span>
+          <b>② 이동식 크레인 및 고소 작업</b>
+          <span class="rank-badge">A</span>
+        </div>
+        <div class="sys-body">
+          <p class="sub">CRANE &amp; WORKING AT HEIGHTS</p>
+          <div class="item-grid">
+            <div class="item">
+              <h4>장비 및 자격 확인</h4>
+              <p>공인된 유자격 조종사(오퍼레이터) 탑승 여부와 크레인 일일 점검표(Check-list)를 확인합니다.</p>
+            </div>
+            <div class="item">
+              <h4>지반 침하 방지</h4>
+              <p>크레인 아웃트리거(Outrigger) 설치 시 지반의 견고함을 확인하고, 받침대(패드)를 필수 설치합니다.</p>
+            </div>
+            <div class="item">
+              <h4>추락 방지 및 낙하물 주의</h4>
+              <ul>
+                <li>고소 작업자(조명·카메라 등)는 2중 잠금 안전벨트(하네스) 및 공구 낙하 방지용 랜야드(Lanyard) 체결 필수</li>
+                <li>크레인 붐대 하단 및 작업 반경 내 스태프 대피 통제</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h4>기상 악화 시 중단</h4>
+              <p>강풍(기준치 초과), 폭우 등 악천후 발생 시 크레인 작업을 즉시 중단하고 하차합니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys corners" id="pyro">
+        <div class="sys-bar">
+          <span class="tag quest hud">QUEST</span>
+          <b>③ 화약 및 특수효과(SFX) 촬영</b>
+          <span class="rank-badge">S</span>
+        </div>
+        <div class="sys-body">
+          <p class="sub">SPECIAL EFFECTS &amp; PYROTECHNICS</p>
+          <div class="item-grid">
+            <div class="item">
+              <h4>화약류 핸들링</h4>
+              <ul>
+                <li>총포·도검·화약류 관리법 및 관련 안전 규정에 의거하여 면허 소지자만 취급 및 점화</li>
+                <li>화약 보관 장소 주변 화기 엄금 및 소화기 전진 배치</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h4>리허설(Dry Run) 의무화</h4>
+              <p>실제 화약 및 특수효과 연출 전, 반드시 무장약 또는 최소 리허설을 통해 카메라 앵글, 배우 동선, 스태프 대피로를 최종 확인합니다.</p>
+            </div>
+            <div class="item">
+              <h4>신호 체계 확립</h4>
+              <p>특수효과 발화 전 ‘카운트다운 신호(3-2-1-발화)’를 무전망을 통해 전 스태프가 공유하고, 청각 보호용 귀마개 착용을 확인합니다.</p>
+            </div>
+            <div class="item">
+              <h4>잔류 위험물 확인</h4>
+              <p>폭발 및 연기 발생 씬 직후, 잔여 화약이나 유독 가스(밀폐 공간 시) 잔류 여부를 SFX 팀이 먼저 확인한 뒤 진입을 허가합니다.</p>
+            </div>
+          </div>
+          <div class="count">
+            <span>3</span>
+            <span>2</span>
+            <span>1</span>
+            <span>발화</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys corners" id="wire">
+        <div class="sys-bar">
+          <span class="tag quest hud">QUEST</span>
+          <b>④ 와이어 액션 촬영</b>
+          <span class="rank-badge">S</span>
+        </div>
+        <div class="sys-body">
+          <p class="sub">WIRE ACTION &amp; STUNTS</p>
+          <div class="item-grid">
+            <div class="item">
+              <h4>장비 하중 및 규격 준수</h4>
+              <p>와이어 로프, 카라비너, 도르래 등 모든 하중 지지 장비는 안전하중(WLL) 및 파단 하중을 고려하여 허용 범위 내에서만 사용합니다.</p>
+            </div>
+            <div class="item">
+              <h4>설치 및 앵커 포인트 점검</h4>
+              <p>세트장 구조물 또는 트러스에 고정되는 앵커 포인트(Anchor Point)의 구조적 안전성을 무대감독 및 무술감독이 교차 검증합니다.</p>
+            </div>
+            <div class="item">
+              <h4>스턴트맨 및 배우 안전 체크</h4>
+              <ul>
+                <li>하네스 착용 상태, 체결 고리(Locking Carabiner)의 잠김 여부를 본인 외 최소 2명이 더블 체크</li>
+                <li>와이어 풀러(Puller) 팀과 스턴트 팀 간의 수신호 및 콜 사인을 일치화</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h4>추락 완충재 배치</h4>
+              <p>낙하 지점 및 동선 하단에 매트, 에어매트 등 적절한 안전 매트리스를 필수 은폐·설치합니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="emergency">
+      <div class="emerg corners">
+        <div class="sec-head" style="margin-top:0">
+          <h2>3. 비상 대응 및 응급 체계</h2>
+          <span class="sec-no">WARNING</span>
+        </div>
+        <div class="shout"><strong>스톱!</strong></div>
+        <p style="text-align:center; color:#ffd0d8; margin-bottom:16px;">사고 징후나 위험 상황 목격 시 누구나 큰 소리로 “스톱!”을 외칠 수 있으며, 즉시 모든 장비 가동 및 촬영을 중단합니다.</p>
+        <div class="emerg-grid">
+          <article class="card" style="background:rgba(20,8,12,.7)">
+            <h3>응급 연락망 공유</h3>
+            <p>현장 인근 지정 병원 위치, 응급 구조대(119) 연락처, 현장 안전관리 책임자 번호가 기재된 카드를 모든 스태프가 소지합니다.</p>
+          </article>
+          <article class="card" style="background:rgba(20,8,12,.7)">
+            <h3>비상 멈춤 (Emergency Stop)</h3>
+            <p>위험 상황 목격 시 누구나 “스톱!”을 외칩니다. 외침이 들리면 즉시 장비 가동과 촬영을 멈춥니다.</p>
+          </article>
+          <article class="card" style="background:rgba(20,8,12,.7)">
+            <h3>응급 처치 키트 (AED 포함)</h3>
+            <p>현장 내 구급함 및 자동심장충격기(AED) 위치를 전 스태프에게 사전 고지합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="card">
+      <div class="sec-head">
+        <h2>개인별 소지 카드</h2>
+        <span class="sec-no">INVENTORY</span>
+      </div>
+      <p class="hint">연락처를 적으면 이 기기에 저장됩니다. 이름과 팀은 첫 화면에서 기입하세요.</p>
+      <div class="site-fields">
+        <div class="field"><label>지정 병원 · 위치</label><input id="f-er" placeholder="병원명 · 주소 · 전화" /></div>
+        <div class="field"><label>현장 안전관리 책임자</label><input id="f-so" placeholder="이름 · 연락처" /></div>
+        <div class="field"><label>구급함 · AED 위치</label><input id="f-aed" placeholder="예: 베이스캠프 입구" /></div>
+        <div class="field"><label>무전 채널 (선택)</label><input id="f-radio" placeholder="예: CH 1" /></div>
+      </div>
+      <div class="pocket">
+        <h2 id="pocketTitle">전 스태프 소지용</h2>
+        <p id="pocketLead">사나이픽처스 · 나 혼자만 레벨업 — 소속 팀을 선택하면 이 카드가 팀 전용으로 바뀝니다.</p>
+        <div class="pocket-card" id="pocketCard">
+          <h3>PERSONAL SAFETY CARD</h3>
+          <div class="pocket-meta">
+            <span id="c-name">이름: (첫 화면에서 기입)</span>
+            <span id="c-team">소속: (상단에서 팀 선택)</span>
+          </div>
+          <div class="pocket-cols">
+            <div>
+              <h4>이 팀 안전수칙</h4>
+              <ul id="c-rules"><li>팀을 선택하면 수칙이 표시됩니다.</li></ul>
+            </div>
+            <div class="evac">
+              <h4>위험 시 비상대피</h4>
+              <ul id="c-evac"><li>팀을 선택하면 대피 요령이 표시됩니다.</li></ul>
+            </div>
+          </div>
+          <div class="contacts">
+            <ul>
+              <li>비상 구호: <strong>스톱!</strong> — 즉시 장비 가동 및 촬영 중단</li>
+              <li>응급 구조대: 119</li>
+              <li id="c-er">지정 병원: (상단에 작성)</li>
+              <li id="c-so">안전관리 책임자: (상단에 작성)</li>
+              <li id="c-aed">구급함 · AED: (상단에 작성)</li>
+              <li id="c-radio">무전 채널: (선택)</li>
+              <li>집결지에서 팀장에게 인원을 보고한 뒤, 허가 전까지 재진입하지 않는다</li>
+              <li>폭염: 어지럼·메스꺼움·의식 저하 시 그늘로 이동하고 메딕을 부른다. 열사병은 119</li>
+            </ul>
+          </div>
+        </div>
+        <button class="print-btn" onclick="window.print()">이 카드 인쇄 / PDF 저장</button>
+      </div>
+    </section>
+
+    <footer>
+      <strong>SANAI PICTURES  ·  나 혼자만 레벨업</strong>
+      <p>현장 안전수칙 및 전파 가이드라인 — 전 스태프 교육·전파용. 이 리플렛은 당일 TBM, 허가, 자격, 작업계획서를 대체하지 않습니다.</p>
+    </footer>
+  </div>
+
+  <nav class="dock">
+    <a href="#overview">개요</a>
+    <a href="#basics">공통</a>
+    <a href="#crane">크레인</a>
+    <a href="#pyro">화약</a>
+    <a href="#wire">와이어</a>
+    <a href="#card">카드</a>
+  </nav>
+
+  <script>
+    const TEAMS = {
+      camera: {
+        name: "촬영팀",
+        code: "CAMERA",
+        rules: [
+          "크레인·지브 작업 반경에 바디·삼각대·케이스를 두지 않는다. 스폿터 지시를 즉시 따른다.",
+          "레드존은 허가된 최소 인원만. 세이프 선언 전 렌즈를 들이밀지 않는다.",
+          "케이블이 대피 동선과 크레인 경로를 막지 않게 깐다.",
+          "동선·앵글이 바뀌면 다시 리허설한다. 찍다가 위치를 바꾸지 않는다.",
+          "고소 촬영 시 안전벨트 체결 후 장비를 고정한다. 붐·크레인 아래를 통과하지 않는다."
+        ],
+        evac: [
+          "“스톱!”이 들리면 롤링을 즉시 끊는다. 컷을 살리려 레드존에 남지 않는다.",
+          "장비가 무거워도 생명이 먼저다. 카메라는 세이프 이후 회수한다.",
+          "크레인 전도 징후: 붐이 쓰러지는 쪽·붐 아래가 아니라 회전 반경 밖으로 이동한다.",
+          "발파·화재: 폭파 방향과 연기의 반대쪽으로, 지정 집결지까지 이동한다.",
+          "집결지에서 팀장에게 인원을 보고하고, 허가 전 재진입하지 않는다."
+        ]
+      },
+      sfx: {
+        name: "특수효과팀",
+        code: "SFX",
+        rules: [
+          "면허 소지자만 화약류를 취급·점화한다. 보관 장소 주변 화기 엄금, 소화기 전진 배치.",
+          "본촬영 전 무장약 또는 최소 Dry Run으로 앵글·배우 동선·대피로를 확인한다.",
+          "발화 전 3-2-1-발화 신호를 무전으로 공유하고 귀마개 착용을 확인한다.",
+          "발파·연기 직후 잔여 화약·유독 가스는 SFX가 먼저 확인한 뒤 진입을 허가한다.",
+          "미폭발물은 지정 대기 시간 전 임의 접근 금지. 재촉이 오면 작업을 멈추고 AD에게 알린다."
+        ],
+        evac: [
+          "오발·미폭 시 “스톱!” 후 핫존을 즉시 소개한다. 책임자 허가 전 접근하지 않는다.",
+          "화재: 소화 가능한 소규모만 진화한다. 화약고·가스 쪽으로 물리지 말고 바람 반대쪽으로 대피한다.",
+          "밀폐 공간 유독 연기: 호흡 보호 없이 재진입하지 않는다. 119와 집결지를 우선한다.",
+          "대피 시 점화 장치를 안전 위치로 두고, 마지막으로 핫존을 비운다.",
+          "클리어 여부를 AD·안전관리자에게 보고한 뒤에만 현장이 다시 열린다."
+        ]
+      },
+      wire: {
+        name: "와이어팀",
+        code: "WIRE",
+        rules: [
+          "로프·카라비너·도르래는 안전하중(WLL) 안에서만 쓴다. 밟거나 임의로 옮기지 않는다.",
+          "앵커 포인트는 무대감독·무술감독과 교차 검증한다.",
+          "하네스와 잠금 고리는 본인 외 최소 2명이 더블 체크한다.",
+          "컷 후에도 리거가 릴리즈했다고 할 때까지 움직이지 않는다. 폴 존 위 장비 금지.",
+          "화염·폭파·조명 열이 로프에 닿으면 즉시 HOLD한다."
+        ],
+        evac: [
+          "공중에 사람이 멈춘 경우 줄을 자르지 말고 리거가 내린다.",
+          "추락 시 함부로 일으켜 세우지 말고 메딕을 부른다. 폴 존으로 몰려들지 않는다.",
+          "“스톱!” 시 장력을 통제 가능한 상태로 두고, 팽팽한 와이어 경로를 가로질러 뛰지 않는다.",
+          "화재가 리깅에 접근하면 하강·소개 후 집결지로 이동한다.",
+          "크레인과 와이어가 겹친 장면에서는 양쪽 세이프 없이 대피 동선을 만들지 않는다."
+        ]
+      },
+      art: {
+        name: "미술팀",
+        code: "ART",
+        rules: [
+          "폭파 파편 방향과 난연 자재를 세트 단계에서 반영하고, SFX 점검 전 화염 근접 세트를 쓰지 않는다.",
+          "크레인이 올라갈 바닥 하중, 와이어 앵커가 붙을 구조 강도를 사전에 확인한다.",
+          "자재·소품을 레드존, 폴 존, 크레인 반경에 두지 않는다.",
+          "철거·운반 중 낙하물과 날카로운 자재에 PPE를 착용한다.",
+          "구조물 변경이 필요하면 리거·그립·안전관리자와 함께 한다. 혼자 앵커를 손대지 않는다."
+        ],
+        evac: [
+          "“스톱!” 시 공구를 놓고 지정 통로로 나간다. 세트를 지키러 돌아가지 않는다.",
+          "폭발 후 붕괴가 의심되는 구조물에는 SFX·안전 클리어까지 재진입하지 않는다.",
+          "화재: 페인트·용제·자재 적재 위치를 피해 지정 집결지로 이동한다.",
+          "무너진 벽·와이드 세트 잔해를 밟거나 지탱하려 하지 않는다.",
+          "집결지에서 인원을 보고하고, 원상복구는 안전 선언 이후에만 한다."
+        ]
+      },
+      light: {
+        name: "조명팀",
+        code: "G&E",
+        rules: [
+          "고소 작업 시 2중 잠금 하네스와 공구 낙하 방지 랜야드를 반드시 체결한다.",
+          "크레인 팔과 같은 높이에서 작업하지 않는다. 크레인이 그 구역을 지나지 않게 그립·AD와 조율한다.",
+          "케이블이 비상구와 대피로를 막지 않게 깐다. 젖은 바닥·금속 트러스 접지를 확인한다.",
+          "강풍·우천 시 고소 및 크레인 병행 작업을 중단한다.",
+          "화염·폭파 근접 조명기는 열·파편 거리를 확보하고 난연 가드를 쓴다."
+        ],
+        evac: [
+          "“스톱!” 시 고소에서 뛰어내리지 말고 지정 하강로로 내려온다.",
+          "랜야드는 유지한 채 이동한다. 공구를 아래로 던지지 않는다.",
+          "감전·케이블 화재: 차단 권한이 있는 사람만 전원을 끊고, 나머지는 물·케이블에서 떨어져 집결한다.",
+          "크레인 충돌 위험 시 붐 반경 밖으로 나간다. 트러스 안쪽으로 숨지 않는다.",
+          "집결 후 팀장이 고소 잔류 인원을 호명한다."
+        ]
+      },
+      stunt: {
+        name: "스턴트팀",
+        code: "STUNT",
+        rules: [
+          "스턴트 코디네이터가 확정한 안무·동선만 수행한다. 코디네이터 NO면 배우가 OK여도 중단한다.",
+          "PPE와 의상이 충돌하면 의상을 수정한다. 보호구를 빼지 않는다.",
+          "와이어·화약이 겹치는 테이크는 컨디션과 횟수를 제한한다.",
+          "리허설은 슬로 → 하프스피드 → 본촬영 순으로 한다.",
+          "하니스·잠금 고리는 본인 외 2인과 더블 체크한다."
+        ],
+        evac: [
+          "동작 중 “스톱!”이면 약속된 어보트 동작으로 안전하게 정지한다. 즉흥으로 이어가지 않는다.",
+          "착지 실패·추락 시 무리하게 일으켜 세우지 말고 메딕을 기다린다.",
+          "발파 직후 핫존에 남거나 재진입하지 않는다. SFX 세이프 후 이동한다.",
+          "와이어에 걸린 상태에서는 리거 지시 없이 버클을 풀지 않는다.",
+          "집결지에서 출연·스턴트 인원을 확인하고 코디네이터에게 보고한다."
+        ]
+      },
+      grip: {
+        name: "그립·크레인팀",
+        code: "GRIP",
+        rules: [
+          "공인 유자격 오퍼레이터만 조종한다. 일일 점검표, 아웃트리거와 패드, 지반을 확인한다.",
+          "붐대 하단과 작업 반경을 테이프로 막고 스폿터를 둔다. 장비를 무인 방치하지 않는다.",
+          "강풍(기준치 초과)·폭우 시 즉시 작업을 중단하고 하차한다.",
+          "크레인에 사람·장비를 올리거나 내릴 때는 그립 책임자 허가 후에만 한다.",
+          "액션·와이어 리허설과 크레인 이동을 같은 시간에 겹치지 않게 AD와 조율한다."
+        ],
+        evac: [
+          "전도 징후가 보이면 붐이 쓰러지는 쪽으로 뛰지 말고 회전 반경 밖으로 나간다.",
+          "시간이 있으면 암을 낮추고 안전 위치로 둔다. 없으면 장비를 버리고 대피한다.",
+          "전선 접촉 위험 시 크레인에서 내려 접근하지 말고 전원·전력 팀에 알린다.",
+          "“스톱!” 후 반경 안 잔류 인원을 스폿터가 확인한다.",
+          "집결지에서 인원 호명 후 AD·안전관리자에게 보고한다."
+        ]
+      },
+      ad: {
+        name: "연출·제작",
+        code: "AD/PROD",
+        rules: [
+          "촬영 시작 전 고위험 씬(와이어, 화약, 크레인) TBM을 전 스태프에게 실시한다.",
+          "콜시트에 통제구역, 담당자, 기상 기준을 적는다. 리허설 시간을 별도 블록으로 넣는다.",
+          "특수효과·리깅을 재촉하지 않는다. 누구든 HOLD면 롤링하지 않는다.",
+          "신규 입소자·협력업체·엑스트라는 미니 오리엔테이션을 따로 한다.",
+          "Stop Work Authority를 보호한다. 중단을 요청한 스태프를 탓하지 않는다."
+        ],
+        evac: [
+          "위험 목격 즉시 무전으로 “스톱!”을 반복하고 전 장비 가동을 멈춘다.",
+          "119·현장 메딕 호출의 주체는 AD·안전관리자다. 위치를 명확히 말한다.",
+          "지정 집결지로 부서별 이동을 지시하고, 헤드카운트를 받는다.",
+          "폭발·붕괴·화재 구역으로 촬영·소품 회수를 보내지 않는다.",
+          "안전 클리어와 재개 조건이 나오기 전 카메라를 돌리지 않는다."
+        ]
+      },
+      costume: {
+        name: "의상·분장",
+        code: "WARDROBE",
+        rules: [
+          "화약 근접 의상·가발은 난연 처리하고, SFX 점검 후에만 세트에 올린다.",
+          "와이어 장면은 하니스 피팅 시간을 의상 일정에 넣는다. 잠금 고리를 가리개로 막지 않는다.",
+          "화염·와이어에 걸릴 장신구, 긴 스카프, 금속 장식을 제거한다.",
+          "보호구와 의상이 충돌하면 의상을 수정한다. 하네스를 빼지 않는다.",
+          "분장 재료·스프레이는 화기에서 멀리, 환기되는 곳에 둔다."
+        ],
+        evac: [
+          "“스톱!” 시 의상·가발을 가지러 세트에 돌아가지 않는다.",
+          "옷에 불이 붙으면 멈추고 바닥에 누워 굴러 끈다. 물·소화기를 사용한다.",
+          "와이어 착용 중이면 리거가 해제한 뒤에 이동한다.",
+          "연기·분장 트랙은 대피 동선을 막지 않게 비운다.",
+          "집결지에서 배우·스턴트 의상 착용 인원을 확인하고 팀장에게 보고한다."
+        ]
+      },
+      other: {
+        name: "기타 스태프",
+        code: "CREW",
+        rules: [
+          "TBM에 참석하고, 당일 레드존·크레인 반경·폴 존을 확인한다.",
+          "안전모·안전화 등 지급 PPE를 착용한다. 비인가 구역에 들어가지 않는다.",
+          "화약·와이어·크레인을 구경하러 가까이 가지 않는다.",
+          "피로·컨디션 저하는 팀장에게 보고하고 휴식을 받는다.",
+          "위험하면 누구든 “스톱!”을 외칠 수 있다."
+        ],
+        evac: [
+          "“스톱!”이 들리면 하던 일을 멈추고 지정 대피 통로로 나간다.",
+          "크레인 아래, 폭파 방향, 연기 쪽으로 뛰지 않는다.",
+          "장비를 가지러 돌아가지 않는다. 집결지에서 팀장에게 인원을 보고한다.",
+          "부상자 발견 시 메딕을 부르고, 본인이 임의로 옮기지 않는다.",
+          "재진입은 안전관리자·AD의 허가 후에만 한다."
+        ]
+      }
+    };
+
+    const COMMON_RULES = [
+      "폭염 시 물·그늘·휴식을 지킨다. 갈증이 나기 전에 물을 마시고, 직사광선 아래 대기를 하지 않는다."
+    ];
+    const COMMON_EVAC = [
+      "온열질환(어지럼·두통·메스꺼움·의식 저하) 시 그늘로 옮기고 메딕을 부른다. 의식이 없으면 물을 먹이지 말고 119."
+    ];
+      ["f-name", "setSafety.name"],
+      ["f-role", "setSafety.role"],
+      ["f-er", "setSafety.er", "c-er", "지정 병원"],
+      ["f-so", "setSafety.so", "c-so", "안전관리 책임자"],
+      ["f-aed", "setSafety.aed", "c-aed", "구급함 · AED"],
+      ["f-radio", "setSafety.radio", "c-radio", "무전 채널"]
+    ];
+
+    const grid = document.getElementById("teamGrid");
+    Object.entries(TEAMS).forEach(([id, team]) => {
+      const btn = document.createElement("button");
+      btn.className = "team-btn";
+      btn.type = "button";
+      btn.dataset.team = id;
+      btn.innerHTML = `<small>${team.code}</small><b>${team.name}</b>`;
+      btn.addEventListener("click", () => selectTeam(id));
+      grid.appendChild(btn);
+    });
+
+    function selectTeam(id) {
+      localStorage.setItem("setSafety.team", id);
+      document.querySelectorAll(".team-btn").forEach((b) => b.classList.toggle("on", b.dataset.team === id));
+      renderCard();
+      const team = TEAMS[id];
+      const name = document.getElementById("f-name").value.trim();
+      const who = name || "이름 미기입";
+      document.getElementById("teamStatus").innerHTML =
+        `<strong>${who}</strong> · <strong>${team.name}</strong> 선택됨 · <a href="#card">개인 소지 카드 보기</a>`;
+    }
+
+    function listHtml(items) {
+      return items.map((t) => `<li>${t}</li>`).join("");
+    }
+
+    function renderCard() {
+      const id = localStorage.getItem("setSafety.team");
+      const team = TEAMS[id];
+      const name = document.getElementById("f-name").value.trim();
+      const role = document.getElementById("f-role").value.trim();
+      const nameLine = name
+        ? (role ? `이름: ${name} · ${role}` : `이름: ${name}`)
+        : "이름: (첫 화면에서 기입)";
+      document.getElementById("c-name").textContent = nameLine;
+      fields.forEach(([fid, key, cid, label]) => {
+        if (!cid) return;
+        const val = document.getElementById(fid).value.trim();
+        document.getElementById(cid).textContent = val ? `${label}: ${val}` : `${label}: (상단에 작성)`;
+      });
+      if (!team) {
+        document.getElementById("pocketTitle").textContent = "전 스태프 소지용";
+        document.getElementById("pocketLead").textContent = "상단에서 소속 팀을 선택하면 이 카드가 팀 전용 수칙·대피 요령으로 바뀝니다.";
+        document.getElementById("c-team").textContent = "소속: (상단에서 팀 선택)";
+        return;
+      }
+      document.getElementById("pocketTitle").textContent = `${team.name} 개인 소지 카드`;
+      document.getElementById("pocketLead").textContent = `사나이픽처스 · 나 혼자만 레벨업 — ${team.name} 전용. 인쇄하거나 스크린샷 하세요.`;
+      document.getElementById("c-team").textContent = `소속: ${team.name} (${team.code})`;
+      document.getElementById("c-rules").innerHTML = listHtml(COMMON_RULES.concat(team.rules));
+      document.getElementById("c-evac").innerHTML = listHtml(COMMON_EVAC.concat(team.evac));
+      const who = name || "이름 미기입";
+      document.getElementById("teamStatus").innerHTML =
+        `<strong>${who}</strong> · <strong>${team.name}</strong> 선택됨 · <a href="#card">개인 소지 카드 보기</a>`;
+    }
+
+    fields.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem(key);
+      if (saved !== null) el.value = saved;
+      el.addEventListener("input", () => {
+        localStorage.setItem(key, el.value);
+        renderCard();
+      });
+    });
+
+    const savedTeam = localStorage.getItem("setSafety.team");
+    if (savedTeam && TEAMS[savedTeam]) selectTeam(savedTeam);
+    else renderCard();
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      const nav = document.querySelector(".nav-desktop");
+      const open = nav.style.display === "flex";
+      nav.style.display = open ? "none" : "flex";
+      nav.style.position = "absolute";
+      nav.style.top = "60px";
+      nav.style.right = "12px";
+      nav.style.left = "12px";
+      nav.style.background = "#120c1c";
+      nav.style.padding = "10px";
+      nav.style.border = "1px solid rgba(168,85,247,.35)";
+    });
+  </script>
+</body>
+</html>
